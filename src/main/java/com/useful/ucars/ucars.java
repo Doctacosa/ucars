@@ -174,10 +174,10 @@ public class ucars extends JavaPlugin {
 	public void onEnable() {
 		plugin = this;
 
-		Pattern pattern = Pattern.compile(".v(.*?)_R");		//Get MC-Version
-		Matcher matcher = pattern.matcher(Bukkit.getServer().getClass().getPackage().getName());
+		Pattern pattern = Pattern.compile("(.*?)-R");		//Get MC-Version
+		Matcher matcher = pattern.matcher(Bukkit.getServer().getBukkitVersion());
 		if(matcher.find()) {
-			String[] MCVersionStr = matcher.group(1).split("_");
+			String[] MCVersionStr = matcher.group(1).split("\\.");
 			for(String s:MCVersionStr) {
 				MCVersion.add(Integer.parseInt(s));
 			}

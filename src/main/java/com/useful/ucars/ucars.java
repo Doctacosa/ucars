@@ -159,7 +159,7 @@ public class ucars extends JavaPlugin {
 								public void onPacketReceiving(final PacketEvent event) {
 									PacketContainer packet = event.getPacket();
 
-									InternalStructure struct = packet.getStructures().getValues().getFirst();
+									InternalStructure struct = packet.getStructures().getValues().get(0);
 									// forward, backward, left, right, jump, shift, sprint
 									List<Boolean> bools = struct.getBooleans().getValues();
 									float forwards = bools.get(0) ? 1F : bools.get(1) ? -1F : 0F;

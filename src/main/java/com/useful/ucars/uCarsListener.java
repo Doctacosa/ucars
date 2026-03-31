@@ -1987,17 +1987,21 @@ public class uCarsListener implements Listener {
 								Location light = new Location(
 										loc.getWorld(), locX, y, locZ);
 								Block lightBlock = light.getBlock();
-								Lightable lightData = (Lightable) lightBlock.getBlockData();
-								if (lightBlock.getType() == Material.REDSTONE_TORCH && !lightData.isLit()) {
-									if (trafficlightSignOn(light.getBlock())) {
-										found = true;
-										on = false;
+								try {
+									Lightable lightData = (Lightable) lightBlock.getBlockData();
+									if (lightBlock.getType() == Material.REDSTONE_TORCH && !lightData.isLit()) {
+										if (trafficlightSignOn(light.getBlock())) {
+											found = true;
+											on = false;
+										}
+									} else if (lightBlock.getType() == Material.REDSTONE_TORCH && lightData.isLit()) {
+										if (trafficlightSignOn(light.getBlock())) {
+											found = true;
+											on = true;
+										}
 									}
-								} else if (lightBlock.getType() == Material.REDSTONE_TORCH && lightData.isLit()) {
-									if (trafficlightSignOn(light.getBlock())) {
-										found = true;
-										on = true;
-									}
+								} catch (ClassCastException e) {
+									//Can't cast to Lightable; ignore
 								}
 							}
 						}

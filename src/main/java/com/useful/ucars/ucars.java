@@ -149,8 +149,11 @@ public class ucars extends JavaPlugin {
 			 * ListenerPriority.NORMAL, 0x1b) {
 			 */
 
+			//This version check is allergic to MC 26.2+
+			/*
 			if(MCVersion.get(0) == 1) {
 				if (MCVersion.get(1) >= 22 || MCVersion.get(1) == 21 && MCVersion.get(2) >= 2) {
+			*/
 					MotionManager.MOVE_INTENT = new MoveIntent(0F, 0F, false);
 
 					((ProtocolManager) this.protocolManager).addPacketListener(
@@ -177,7 +180,7 @@ public class ucars extends JavaPlugin {
 
 								}
 							});
-				}
+				/*}
 				else
 					((ProtocolManager) this.protocolManager).addPacketListener(
 							new PacketAdapter(this, PacketType.Play.Client.STEER_VEHICLE) {
@@ -200,7 +203,8 @@ public class ucars extends JavaPlugin {
 
 								}
 							});
-			}
+				}
+			*/
 		} catch (Exception e) {
 			return false;
 		}

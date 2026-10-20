@@ -49,13 +49,18 @@ public class Reflect {
 	
 	public static Class<?> getNMSClass(String newPackage, String ClassName) {
 		String className = "net.minecraft.";
+		//This version check is allergic to MC 26.2+
+		/*
 		if(ucars.MCVersion.get(0) == 1) {
 			if(ucars.MCVersion.get(1) < 17) {
 				className += "server."+ version + ClassName;
 			} else {
+		*/
 				className += newPackage+ClassName;
+		/*
 			}
 		}
+		*/
 		
 		Class<?> c = null;
 		try {
